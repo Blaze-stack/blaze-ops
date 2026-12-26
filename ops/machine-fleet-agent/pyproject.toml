@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "machine-fleet-agent"
+version = "0.1.0"
+description = "Privacy-preserving machine health logger for Chainlog and Public Ops Status compatible endpoints."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Machine Fleet Agent Maintainers" }]
+dependencies = ["psutil>=5.9"]
+
+[project.scripts]
+machine-fleet-agent = "machine_fleet_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+machine_fleet_agent = ["py.typed"]

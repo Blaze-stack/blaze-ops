@@ -1,0 +1,44 @@
+{
+  "github": {
+    "token_env": "GITHUB_TOKEN",
+    "base_url": "https://api.github.com",
+    "timeout_seconds": 20
+  },
+  "defaults": {
+    "recent_commit_days": 14,
+    "stale_branch_days": 90,
+    "max_commits": 25,
+    "max_branches": 40,
+    "max_workflow_runs": 10
+  },
+  "loop": {
+    "interval_seconds": 900
+  },
+  "repos": [
+    {
+      "slug": "octocat/Hello-World",
+      "label": "GitHub sample repository"
+    },
+    {
+      "owner": "python",
+      "name": "cpython",
+      "label": "CPython",
+      "stale_branch_days": 180,
+      "max_branches": 25
+    }
+  ],
+  "history": {
+    "sqlite_path": ".repo-pulse/history.sqlite3",
+    "json_path": ".repo-pulse/history.jsonl"
+  },
+  "outputs": {
+    "json_events_path": ".repo-pulse/events.jsonl",
+    "chainlog": {
+      "url_env": "CHAINLOG_WEBHOOK_URL",
+      "token_env": "CHAINLOG_TOKEN"
+    },
+    "discord": {
+      "webhook_url_env": "DISCORD_WEBHOOK_URL"
+    }
+  }
+}

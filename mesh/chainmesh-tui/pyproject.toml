@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainmesh-tui"
+version = "0.1.0"
+description = "Terminal dashboard and HTTP client for Chainlog and Mesh Relay."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Chainmesh contributors" }
+]
+license = { text = "MIT" }
+keywords = ["chainlog", "mesh-relay", "cli", "tui", "hash-chain"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Monitoring",
+  "Topic :: Utilities"
+]
+
+[project.scripts]
+chainmesh = "chainmesh_tui.cli:main"
+chainmesh-tui = "chainmesh_tui.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

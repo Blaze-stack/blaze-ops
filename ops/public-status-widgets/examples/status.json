@@ -1,0 +1,42 @@
+{
+  "page": {
+    "name": "Public Ops",
+    "url": "https://example.github.io/public-status/"
+  },
+  "updated_at": "2026-06-18T14:25:00Z",
+  "summary": {
+    "status": "degraded",
+    "message": "Queue workers are recovering from elevated latency. Core API traffic is healthy."
+  },
+  "services": [
+    {
+      "name": "API",
+      "status": "operational",
+      "uptime": 99.98,
+      "latency_ms": 118,
+      "description": "Public REST and webhook API."
+    },
+    {
+      "name": "Queue",
+      "status": "degraded",
+      "uptime": 99.72,
+      "latency_ms": 284,
+      "description": "Background jobs and event fanout."
+    },
+    {
+      "name": "Dashboard",
+      "status": "operational",
+      "uptime": 99.95,
+      "latency_ms": 142,
+      "description": "Public web dashboard."
+    },
+    {
+      "name": "Chainlog Ingest",
+      "status": "maintenance",
+      "uptime": 99.9,
+      "latency_ms": 190,
+      "description": "Chainlog event ingestion and indexing."
+    }
+  ]
+}
+

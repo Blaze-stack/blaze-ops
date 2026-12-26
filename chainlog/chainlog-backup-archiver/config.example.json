@@ -1,0 +1,20 @@
+{
+  "archive_dir": "archives",
+  "source": {
+    "file": "examples/events.jsonl",
+    "feed_url": null
+  },
+  "signing": {
+    "hmac_secret_env": null,
+    "key_id": null
+  },
+  "outputs": {
+    "jsonl": "archives/backup-events.jsonl",
+    "chainlog_url": null
+  },
+  "retention": {
+    "keep_last": 14,
+    "max_age_days": 90
+  },
+  "request_timeout_seconds": 30
+}

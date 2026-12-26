@@ -1,0 +1,65 @@
+{
+  "project": "blaze-ops-stack",
+  "network": "blaze-ops",
+  "services": [
+    {
+      "name": "chainlog-server",
+      "repo": "https://github.com/Blaze-stack/chainlog-server.git",
+      "context": "vendor/chainlog-server",
+      "port": 8000,
+      "container_port": 8000,
+      "environment": {
+        "CHAINLOG_DB_PATH": "/data/chainlog.sqlite3"
+      },
+      "volumes": ["chainlog-data:/data"]
+    },
+    {
+      "name": "chainlog-webhook-relay",
+      "repo": "https://github.com/Blaze-stack/chainlog-webhook-relay.git",
+      "context": "vendor/chainlog-webhook-relay",
+      "port": 8001,
+      "container_port": 8000,
+      "environment": {
+        "CHAINLOG_URL": "http://chainlog-server:8000",
+        "RELAY_SECRET": "${RELAY_SECRET}",
+        "GITHUB_WEBHOOK_SECRET": "${GITHUB_WEBHOOK_SECRET}"
+      },
+      "depends_on": ["chainlog-server"]
+    },
+    {
+      "name": "edgepower-coordinator",
+      "repo": "https://github.com/Blaze-stack/edgepower-coordinator.git",
+      "context": "vendor/edgepower-coordinator",
+      "port": 8002,
+      "container_port": 8000,
+      "environment": {
+        "EDGEPOWER_DB_PATH": "/data/edgepower.sqlite3",
+        "EDGEPOWER_CORS_ORIGINS": "*"
+      },
+      "volumes": ["edgepower-data:/data"]
+    },
+    {
+      "name": "mesh-relay",
+      "repo": "https://github.com/Blaze-stack/mesh-relay.git",
+      "context": "vendor/mesh-relay",
+      "port": 8003,
+      "container_port": 8000,
+      "environment": {
+        "MESH_RELAY_DATABASE_URL": "sqlite:////data/mesh-relay.db"
+      },
+      "volumes": ["mesh-relay-data:/data"]
+    },
+    {
+      "name": "public-ops-status",
+      "repo": "https://github.com/Blaze-stack/public-ops-status.git",
+      "context": "vendor/public-ops-status",
+      "port": 8004,
+      "container_port": 8000,
+      "environment": {
+        "PUBLIC_OPS_MONITORS_JSON": "${PUBLIC_OPS_MONITORS_JSON}"
+      },
+      "depends_on": ["chainlog-server", "edgepower-coordinator", "mesh-relay"]
+    }
+  ],
+  "volumes": ["chainlog-data", "edgepower-data", "mesh-relay-data"]
+}

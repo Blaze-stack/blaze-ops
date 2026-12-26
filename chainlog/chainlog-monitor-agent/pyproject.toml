@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainlog-monitor-agent"
+version = "0.1.0"
+description = "Stdlib uptime and synthetic monitoring agent for Chainlog/Public Ops status workflows."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Chainlog Monitor Agent" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = []
+
+[project.scripts]
+chainlog-monitor-agent = "chainlog_monitor_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chainlog_monitor_agent*"]

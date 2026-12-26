@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "type": "incident",
+      "severity": "critical",
+      "service": "edge-router",
+      "title": "P0 outage on edge-router",
+      "status": "degraded",
+      "timestamp": "2026-06-18T06:30:00Z"
+    },
+    {
+      "type": "deploy",
+      "service": "status-api",
+      "title": "Release 2026.06.18 deployed",
+      "status": "complete"
+    },
+    {
+      "type": "job",
+      "service": "nightly-backup",
+      "title": "Nightly backup job failed",
+      "status": "failed",
+      "error": "Timeout while copying archive"
+    },
+    {
+      "type": "monitor",
+      "service": "public-status",
+      "title": "Availability monitor unhealthy",
+      "status": "unhealthy"
+    }
+  ]
+}
+

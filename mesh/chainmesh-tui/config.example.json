@@ -1,0 +1,51 @@
+{
+  "active_profile": "local",
+  "profiles": {
+    "local": {
+      "chainlog": {
+        "base_url": "http://localhost:8080",
+        "timeout_seconds": 10,
+        "token_env": "CHAINLOG_TOKEN",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "endpoints": {
+          "events": "/events"
+        }
+      },
+      "mesh": {
+        "base_url": "http://localhost:8787",
+        "timeout_seconds": 10,
+        "token_env": "MESH_RELAY_TOKEN",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "endpoints": {
+          "rooms": "/rooms",
+          "messages": "/rooms/{room}/messages",
+          "post_message": "/rooms/{room}/messages"
+        }
+      }
+    },
+    "staging": {
+      "chainlog": {
+        "base_url": "https://chainlog.staging.example.invalid",
+        "timeout_seconds": 15,
+        "token_env": "CHAINLOG_STAGING_TOKEN",
+        "endpoints": {
+          "events": "/api/v1/events"
+        }
+      },
+      "mesh": {
+        "base_url": "https://mesh-relay.staging.example.invalid",
+        "timeout_seconds": 15,
+        "token_env": "MESH_RELAY_STAGING_TOKEN",
+        "endpoints": {
+          "rooms": "/api/v1/rooms",
+          "messages": "/api/v1/rooms/{room}/messages",
+          "post_message": "/api/v1/rooms/{room}/messages"
+        }
+      }
+    }
+  }
+}

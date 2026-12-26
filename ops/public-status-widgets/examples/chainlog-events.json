@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "id": "inc-2026-06-18-queue-latency",
+      "type": "incident",
+      "service": "Queue",
+      "status": "monitoring",
+      "severity": "minor",
+      "title": "Elevated queue latency",
+      "summary": "Workers caught up after a deploy queue burst. The team is monitoring retry depth.",
+      "started_at": "2026-06-18T13:10:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": "maint-2026-06-18-chainlog-ingest",
+      "type": "maintenance",
+      "service": "Chainlog Ingest",
+      "status": "in_progress",
+      "severity": "maintenance",
+      "title": "Chainlog ingest index rotation",
+      "summary": "Index rotation is underway with delayed backfill expected for a short window.",
+      "started_at": "2026-06-18T14:00:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": "inc-2026-06-17-dashboard-cache",
+      "type": "incident",
+      "service": "Dashboard",
+      "status": "resolved",
+      "severity": "minor",
+      "title": "Dashboard cache staleness",
+      "summary": "Some users saw stale deployment status until edge cache was purged.",
+      "started_at": "2026-06-17T21:02:00Z",
+      "resolved_at": "2026-06-17T21:29:00Z"
+    }
+  ]
+}
+

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+vendor/
+docker-compose.generated.yml
+__pycache__/
+*.py[cod]
+.pytest_cache/

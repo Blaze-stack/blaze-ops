@@ -1,0 +1,62 @@
+name: Chainlog events
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  deployment_status:
+
+jobs:
+  push-event:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: your-org/chainlog-github-action@v1
+        with:
+          chainlog-url: ${{ vars.CHAINLOG_URL }}
+          token: ${{ secrets.CHAINLOG_TOKEN }}
+          kind: workflow
+          message: Push workflow completed for ${{ github.ref_name }}
+          files: |
+            package-lock.json
+            dist/**
+          metadata-json: |
+            {
+              "branch": "${{ github.ref_name }}",
+              "commit": "${{ github.sha }}"
+            }
+
+  release-event:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: your-org/chainlog-github-action@v1
+        with:
+          chainlog-url: ${{ vars.CHAINLOG_URL }}
+          token: ${{ secrets.CHAINLOG_TOKEN }}
+          kind: release
+          message: Release ${{ github.event.release.tag_name }} published
+          metadata-json: |
+            {
+              "tag": "${{ github.event.release.tag_name }}",
+              "release_url": "${{ github.event.release.html_url }}"
+            }
+
+  deploy-event:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: your-org/chainlog-github-action@v1
+        with:
+          chainlog-url: ${{ vars.CHAINLOG_URL }}
+          token: ${{ secrets.CHAINLOG_TOKEN }}
+          kind: deploy
+          message: Deployment succeeded for ${{ github.event.deployment.environment }}
+          metadata-json: |
+            {
+              "environment": "${{ github.event.deployment.environment }}",
+              "target_url": "${{ github.event.deployment_status.target_url }}"
+            }

@@ -1,0 +1,15 @@
+interval_seconds: 60
+ledger_path: ./market_sentinel.sqlite
+position_size: 1
+watchlist:
+  - symbol: EXAMPLE
+    source: ./examples/sample-candles.csv
+    source_type: csv
+    rules:
+      - type: percent_move
+        window: 2
+        threshold_percent: 3
+        action: buy
+      - type: volume_spike
+        window: 4
+        multiplier: 2

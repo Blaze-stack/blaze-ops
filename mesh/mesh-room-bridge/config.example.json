@@ -1,0 +1,83 @@
+{
+  "mesh": {
+    "base_url": "https://mesh-relay.example.invalid/api",
+    "token_env": "MESH_RELAY_TOKEN",
+    "signature_secret_env": "MESH_RELAY_SIGNATURE_SECRET",
+    "timeout_seconds": 10,
+    "rooms": [
+      {
+        "id": "ops-public",
+        "name": "Ops Public",
+        "direction": "mesh_to_chainlog",
+        "publish_to_chainlog": true,
+        "publish_to_jsonl": true,
+        "publish_to_discord": false
+      },
+      {
+        "id": "chainlog-summaries",
+        "name": "Chainlog Summaries",
+        "direction": "chainlog_to_mesh",
+        "publish_to_chainlog": false,
+        "publish_to_jsonl": false,
+        "publish_to_discord": false
+      }
+    ]
+  },
+  "chainlog": {
+    "enabled": true,
+    "base_url": "https://chainlog.example.invalid/api",
+    "token_env": "CHAINLOG_TOKEN",
+    "ingest_path": "/events",
+    "poll_path": "/events",
+    "source": "mesh-room-bridge",
+    "timeout_seconds": 10
+  },
+  "discord": {
+    "enabled": false,
+    "webhook_url_env": "DISCORD_WEBHOOK_URL",
+    "timeout_seconds": 10
+  },
+  "outputs": {
+    "sqlite_path": "data/history.sqlite3",
+    "jsonl_path": "data/events.jsonl",
+    "write_jsonl": true,
+    "publish_chainlog": true,
+    "publish_discord": false
+  },
+  "poll": {
+    "interval_seconds": 30,
+    "since_minutes": 15,
+    "page_size": 100,
+    "max_iterations": null
+  },
+  "redaction": {
+    "max_message_chars": 2000,
+    "patterns": [
+      {
+        "name": "email",
+        "pattern": "(?i)\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+        "replacement": "[REDACTED_EMAIL]"
+      },
+      {
+        "name": "phone",
+        "pattern": "\\+?\\d[\\d .()\\-]{7,}\\d",
+        "replacement": "[REDACTED_PHONE]"
+      },
+      {
+        "name": "bearer-token",
+        "pattern": "(?i)bearer\\s+[A-Za-z0-9._~+/=-]{12,}",
+        "replacement": "Bearer [REDACTED_TOKEN]"
+      }
+    ]
+  },
+  "chainlog_to_mesh": {
+    "enabled": false,
+    "room_id": "chainlog-summaries",
+    "event_types": [
+      "deploy.completed",
+      "incident.created"
+    ],
+    "prefix": "Chainlog"
+  }
+}
+

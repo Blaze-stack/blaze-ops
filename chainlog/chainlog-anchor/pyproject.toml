@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainlog-anchor"
+version = "0.1.0"
+description = "Periodically sign and store Chainlog /verify head anchors."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "cryptography>=42.0.0",
+]
+authors = [
+  { name = "Chainlog Anchor" }
+]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+chainlog-anchor = "chainlog_anchor.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

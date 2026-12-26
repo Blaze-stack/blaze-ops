@@ -1,0 +1,52 @@
+name: Chainlog Event
+description: Post workflow, release, and deployment events to Chainlog Server.
+author: Chainlog
+
+inputs:
+  chainlog-url:
+    description: Base URL for Chainlog Server, for example https://chainlog.example.com.
+    required: true
+  kind:
+    description: Event kind, such as workflow, release, or deploy.
+    required: true
+  message:
+    description: Human-readable event message.
+    required: true
+  actor:
+    description: Actor responsible for the event. Defaults to the GitHub actor.
+    required: false
+    default: ${{ github.actor }}
+  metadata-json:
+    description: Optional JSON object with public-safe metadata.
+    required: false
+    default: "{}"
+  files:
+    description: Optional newline- or comma-separated file paths/globs to hash with SHA-256.
+    required: false
+    default: ""
+  token:
+    description: Optional bearer token for protected Chainlog deployments.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Post Chainlog event
+      shell: bash
+      env:
+        CHAINLOG_URL: ${{ inputs.chainlog-url }}
+        CHAINLOG_KIND: ${{ inputs.kind }}
+        CHAINLOG_MESSAGE: ${{ inputs.message }}
+        CHAINLOG_ACTOR: ${{ inputs.actor }}
+        CHAINLOG_METADATA_JSON: ${{ inputs.metadata-json }}
+        CHAINLOG_FILES: ${{ inputs.files }}
+        CHAINLOG_TOKEN: ${{ inputs.token }}
+      run: |
+        python "$GITHUB_ACTION_PATH/scripts/chainlog_action.py" \
+          --chainlog-url "$CHAINLOG_URL" \
+          --kind "$CHAINLOG_KIND" \
+          --message "$CHAINLOG_MESSAGE" \
+          --actor "$CHAINLOG_ACTOR" \
+          --metadata-json "$CHAINLOG_METADATA_JSON" \
+          --files "$CHAINLOG_FILES"

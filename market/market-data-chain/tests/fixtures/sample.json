@@ -1,0 +1,12 @@
+{
+  "data": {
+    "items": [
+      {
+        "symbol": "demo",
+        "observed_at": "2026-06-18T12:00:00Z",
+        "last": "104.25",
+        "volume": "12345"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "node_id": "worker-eu-west-03",
+      "provider_id": "coord-provider-2",
+      "region": "eu-west",
+      "state": "online",
+      "capacity": {
+        "cpu_cores": 12,
+        "free_cpu_cores": 10,
+        "memory_mb": 49152,
+        "free_memory_mb": 32768,
+        "gpu_count": 0
+      },
+      "jobs": {
+        "running": 1,
+        "max": 8
+      },
+      "pricing": {
+        "usd_per_hour": 0.18
+      },
+      "heartbeat_at": "2026-06-18T12:24:40Z"
+    },
+    {
+      "node_id": "worker-stale-01",
+      "region": "us-west",
+      "state": "online",
+      "capacity": {
+        "cpu_cores": 8,
+        "free_cpu_cores": 8,
+        "memory_mb": 32768,
+        "free_memory_mb": 32768
+      },
+      "jobs": {
+        "running": 0,
+        "max": 4
+      },
+      "pricing": {
+        "usd_per_hour": 0.15
+      },
+      "heartbeat_at": "2026-06-18T11:50:00Z"
+    }
+  ]
+}

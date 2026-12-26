@@ -1,0 +1,58 @@
+{
+  "offers": [
+    {
+      "id": "offer-us-central-a100",
+      "nodeId": "edge-node-us-central-01",
+      "provider": "edgepower-labs",
+      "region": "us-central",
+      "zone": "chi-1",
+      "status": "available",
+      "cpu": {
+        "cores": 32,
+        "available": 24
+      },
+      "memory": {
+        "gb": 128,
+        "availableGb": 96
+      },
+      "gpu": {
+        "count": 2,
+        "available": 1,
+        "model": "A100"
+      },
+      "price": {
+        "hourlyUsd": 1.8
+      },
+      "reliability": 0.98,
+      "network": {
+        "mbps": 2000
+      },
+      "load": {
+        "cpu": 0.22,
+        "memory": 0.28
+      },
+      "lastSeen": "2026-06-18T12:25:00Z",
+      "labels": {
+        "class": "gpu",
+        "market": "spot"
+      }
+    },
+    {
+      "id": "offer-us-east-cpu",
+      "nodeId": "edge-node-us-east-07",
+      "provider": "edgepower-labs",
+      "region": "us-east",
+      "zone": "iad-2",
+      "status": "available",
+      "cpu_cores": 16,
+      "cpu_available": 4,
+      "memory_gb": 64,
+      "memory_available_gb": 8,
+      "gpu_count": 0,
+      "price_usd_per_hour": 0.24,
+      "health_score": 91,
+      "network_mbps": 600,
+      "last_seen": "2026-06-18T12:17:00Z"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "poll_interval_seconds": 60,
+  "store_path": "edgepower-capacity.sqlite3",
+  "sources": [
+    {
+      "name": "marketplace-api",
+      "type": "http",
+      "enabled": false,
+      "url": "https://marketplace.edgepower.example/api/v1/capacity/offers",
+      "timeout_seconds": 10,
+      "headers": {
+        "Authorization": "Bearer ${EDGEPOWER_MARKETPLACE_TOKEN}",
+        "Accept": "application/json"
+      }
+    },
+    {
+      "name": "coordinator-api",
+      "type": "http",
+      "enabled": false,
+      "url": "https://coordinator.edgepower.example/api/nodes",
+      "timeout_seconds": 10,
+      "headers": {
+        "Authorization": "Bearer ${EDGEPOWER_COORDINATOR_TOKEN}",
+        "Accept": "application/json"
+      }
+    },
+    {
+      "name": "local-marketplace-sample",
+      "type": "local_json",
+      "path": "examples/marketplace-offers.json"
+    },
+    {
+      "name": "local-coordinator-sample",
+      "type": "local_json",
+      "path": "examples/coordinator-nodes.json"
+    }
+  ],
+  "scoring": {
+    "stale_after_seconds": 300,
+    "overload_load_threshold": 0.9,
+    "min_available_ratio": 0.12,
+    "weights": {
+      "availability": 0.24,
+      "cpu": 0.18,
+      "memory": 0.16,
+      "gpu": 0.14,
+      "price": 0.12,
+      "reliability": 0.08,
+      "freshness": 0.06,
+      "network": 0.02
+    }
+  },
+  "public_event": {
+    "node_id_mode": "hash",
+    "node_id_salt": "${EDGEPOWER_PUBLIC_ID_SALT}",
+    "top_n": 20
+  },
+  "outputs": [
+    {
+      "type": "json",
+      "enabled": true,
+      "path": "latest-edgepower-capacity-event.json",
+      "pretty": true
+    },
+    {
+      "type": "chainlog",
+      "enabled": false,
+      "url": "https://chainlog.example/api/events",
+      "token": "${CHAINLOG_TOKEN}",
+      "timeout_seconds": 10
+    },
+    {
+      "type": "discord",
+      "enabled": false,
+      "webhook_url": "https://discord.com/api/webhooks/000000000000000000/REDACTED",
+      "timeout_seconds": 10
+    }
+  ]
+}

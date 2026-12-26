@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Ops Status</title>
+  <link rel="stylesheet" href="status-widget.css">
+</head>
+<body>
+  <main class="psw-widget" data-status="degraded">
+    <header class="psw-header">
+      <div>
+        <p class="psw-eyebrow">Public Ops Status</p>
+        <h1>Public Ops Status</h1>
+      </div>
+      <span class="psw-pill" data-status="degraded">Degraded</span>
+    </header>
+    <p class="psw-summary">Queue workers are recovering from elevated latency. Core API traffic is healthy.</p>
+    <section class="psw-metrics" aria-label="Status summary">
+      <div>
+        <span class="psw-metric-label">Uptime average</span>
+        <strong>99.887%</strong>
+      </div>
+      <div>
+        <span class="psw-metric-label">Active events</span>
+        <strong>2</strong>
+      </div>
+      <div>
+        <span class="psw-metric-label">Updated</span>
+        <strong class="psw-time" data-timestamp="2026-06-18T14:25:00Z">2026-06-18T14:25:00Z</strong>
+      </div>
+    </section>
+    <section class="psw-section" aria-label="Services">
+      <h2>Services</h2>
+      <ul class="psw-service-list">
+        <li class="psw-service" data-status="operational">
+          <span class="psw-dot" data-status="operational" aria-hidden="true"></span>
+          <span>
+            <span class="psw-service-name">API</span>
+            <span class="psw-service-detail">99.980% uptime | 118 ms</span>
+          </span>
+          <span class="psw-service-status">Operational</span>
+        </li>
+        <li class="psw-service" data-status="degraded">
+          <span class="psw-dot" data-status="degraded" aria-hidden="true"></span>
+          <span>
+            <span class="psw-service-name">Queue</span>
+            <span class="psw-service-detail">99.720% uptime | 284 ms</span>
+          </span>
+          <span class="psw-service-status">Degraded</span>
+        </li>
+        <li class="psw-service" data-status="operational">
+          <span class="psw-dot" data-status="operational" aria-hidden="true"></span>
+          <span>
+            <span class="psw-service-name">Dashboard</span>
+            <span class="psw-service-detail">99.950% uptime | 142 ms</span>
+          </span>
+          <span class="psw-service-status">Operational</span>
+        </li>
+        <li class="psw-service" data-status="maintenance">
+          <span class="psw-dot" data-status="maintenance" aria-hidden="true"></span>
+          <span>
+            <span class="psw-service-name">Chainlog Ingest</span>
+            <span class="psw-service-detail">99.900% uptime | 190 ms</span>
+          </span>
+          <span class="psw-service-status">Maintenance</span>
+        </li>
+      </ul>
+    </section>
+    <section class="psw-section" aria-label="Recent events">
+      <h2>Recent Events</h2>
+      <ul class="psw-event-list">
+        <li class="psw-event" data-active="true">
+          <strong>Chainlog ingest index rotation</strong>
+          <span class="psw-event-meta">Chainlog Ingest | in_progress | <span class="psw-time" data-timestamp="2026-06-18T14:00:00Z">2026-06-18T14:00:00Z</span></span>
+          <p>Index rotation is underway with delayed backfill expected for a short window.</p>
+        </li>
+        <li class="psw-event" data-active="true">
+          <strong>Elevated queue latency</strong>
+          <span class="psw-event-meta">Queue | monitoring | <span class="psw-time" data-timestamp="2026-06-18T13:10:00Z">2026-06-18T13:10:00Z</span></span>
+          <p>Workers caught up after a deploy queue burst. The team is monitoring retry depth.</p>
+        </li>
+        <li class="psw-event" data-active="false">
+          <strong>Dashboard cache staleness</strong>
+          <span class="psw-event-meta">Dashboard | resolved | <span class="psw-time" data-timestamp="2026-06-17T21:02:00Z">2026-06-17T21:02:00Z</span></span>
+          <p>Some users saw stale deployment status until edge cache was purged.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script type="application/json" id="public-status-data">{"active_incident_count":2,"overall_label":"Degraded","overall_status":"degraded","updated_at":"2026-06-18T14:25:00Z"}</script>
+  <script src="status-widget.js" defer></script>
+</body>
+</html>

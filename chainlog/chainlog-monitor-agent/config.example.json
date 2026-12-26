@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "interval_seconds": 60,
+    "timeout_seconds": 5,
+    "history_file": ".chainlog-monitor-history.jsonl",
+    "history_max_bytes": 5242880,
+    "user_agent": "chainlog-monitor-agent/0.1"
+  },
+  "monitors": [
+    {
+      "name": "chainlog-health",
+      "type": "http",
+      "url": "https://chainlog.example.com/health",
+      "method": "GET",
+      "expected_statuses": [200],
+      "expect_text": "ok",
+      "latency_warn_ms": 750,
+      "latency_fail_ms": 2500,
+      "timeout_seconds": 5
+    },
+    {
+      "name": "public-ops-status-api",
+      "type": "http",
+      "url": "https://status.example.com/api/status",
+      "method": "GET",
+      "expected_statuses": [200],
+      "expect_text": "\"ok\":true",
+      "reject_text": "\"state\":\"down\"",
+      "latency_warn_ms": 1000,
+      "timeout_seconds": 5
+    },
+    {
+      "name": "edgepower-coordinator-head",
+      "type": "http",
+      "url": "https://edgepower.example.com/healthz",
+      "method": "HEAD",
+      "expected_statuses": [200, 204],
+      "latency_warn_ms": 500,
+      "timeout_seconds": 3
+    },
+    {
+      "name": "chainlog-tls-port",
+      "type": "tcp",
+      "host": "chainlog.example.com",
+      "port": 443,
+      "public_target": "chainlog.example.com:443",
+      "latency_warn_ms": 300,
+      "latency_fail_ms": 1200,
+      "timeout_seconds": 3
+    }
+  ],
+  "outputs": [
+    {
+      "type": "console",
+      "send": "all"
+    },
+    {
+      "type": "chainlog",
+      "enabled": false,
+      "url": "https://chainlog.example.com/events",
+      "token_env": "CHAINLOG_TOKEN",
+      "send": "failures"
+    },
+    {
+      "type": "discord",
+      "enabled": false,
+      "webhook_url": "https://discord.com/api/webhooks/REDACTED_ID/REDACTED_TOKEN",
+      "username": "Chainlog Monitor Agent",
+      "send": "failures"
+    }
+  ]
+}

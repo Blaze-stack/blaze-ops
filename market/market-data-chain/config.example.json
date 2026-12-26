@@ -1,0 +1,82 @@
+{
+  "database": {
+    "path": "data/market-data-chain.sqlite3"
+  },
+  "poll_interval_seconds": 60,
+  "feeds": [
+    {
+      "name": "public_csv_placeholder",
+      "type": "http_csv",
+      "url": "https://example.com/public/market-candles.csv",
+      "interval": "1m",
+      "mapping": {
+        "symbol": "ticker",
+        "timestamp": "time",
+        "open": "open",
+        "high": "high",
+        "low": "low",
+        "close": "close",
+        "volume": "volume"
+      }
+    },
+    {
+      "name": "public_json_placeholder",
+      "type": "http_json",
+      "url": "https://example.com/public/market-snapshots.json",
+      "records_path": "data.items",
+      "interval": "snapshot",
+      "mapping": {
+        "symbol": "symbol",
+        "timestamp": "observed_at",
+        "price": "last",
+        "volume": "volume"
+      }
+    },
+    {
+      "name": "alpaca_redacted_example",
+      "type": "alpaca_bars",
+      "base_url": "https://data.alpaca.markets",
+      "endpoint": "/v2/stocks/bars",
+      "symbols": ["AAPL", "MSFT"],
+      "timeframe": "1Min",
+      "limit": 1,
+      "api_key_env": "ALPACA_API_KEY_ID",
+      "secret_key_env": "ALPACA_API_SECRET_KEY",
+      "interval": "1m"
+    }
+  ],
+  "indicators": {
+    "sma_windows": [3, 5, 20],
+    "ema_windows": [5, 20],
+    "rsi_windows": [14]
+  },
+  "alerts": [
+    {
+      "name": "demo_close_above_105",
+      "symbol": "DEMO",
+      "field": "close",
+      "operator": ">=",
+      "threshold": 105,
+      "severity": "info",
+      "message": "{symbol} close is {value} which met {operator} {threshold}"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "chainlog",
+      "enabled": false,
+      "url": "http://localhost:8080/events",
+      "timeout_seconds": 5
+    },
+    {
+      "type": "discord",
+      "enabled": false,
+      "webhook_url_env": "DISCORD_WEBHOOK_URL",
+      "timeout_seconds": 5
+    },
+    {
+      "type": "stdout",
+      "enabled": true
+    }
+  ]
+}
